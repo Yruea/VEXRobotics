@@ -1,6 +1,7 @@
 // Override robot. PROS 4.
 //
 // Left stick: drive     Right stick: turn     R1 / R2: intake in / out     L1: claw
+// Left: Toggle bars up, ready     L2, held: press them down, then back away from the wall
 // A: lift to the pocket     B / Y / X: alliance / neutral / centre goal     Up: clear a lift fault
 // Down, held at the start and with no field connected: direction test
 // Before a match, on the field: Left / Right pick the side the Alliance Goal is on for autonomous, X turns it off
@@ -164,7 +165,7 @@ void opcontrol() {
 
     control::HeadingHold hold;
     lift.start(arm(), lift_motor.get_position());
-    bool warned = false;
+    bool warned = false, pressing = false;
     int tick = 0;
     std::uint32_t now = pros::millis();
 
@@ -183,6 +184,11 @@ void opcontrol() {
         if (pressed(pros::E_CONTROLLER_DIGITAL_B)) lift.go_to(config::ALLIANCE);
         if (pressed(pros::E_CONTROLLER_DIGITAL_Y)) lift.go_to(config::NEUTRAL);
         if (pressed(pros::E_CONTROLLER_DIGITAL_X)) lift.go_to(config::CENTRE);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_LEFT)) lift.go_to(config::TOGGLE_READY);
+        const bool press = held(pros::E_CONTROLLER_DIGITAL_L2);
+        lift.press(press);
+        if (pressing && !press && angle < config::TOGGLE_READY) lift.go_to(config::TOGGLE_READY);
+        pressing = press;
         if (pressed(pros::E_CONTROLLER_DIGITAL_UP)) lift.start(angle, motor);
         run_lift(angle, motor);
 

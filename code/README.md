@@ -12,10 +12,22 @@ Driver control and a one-Pin autonomous routine for the Override robot, in C++ f
 | L1 | Claw open or closed |
 | A | Lift to the pocket. With the claw closed it waits above until you open it |
 | B / Y / X | Lift to the alliance / neutral / centre goal |
+| Left | Raise the Toggle bars, ready |
+| L2, held | Press the Toggle bars down. Let go to raise them |
 | Up | Clear a lift fault |
 | Down, held as the program starts, no field connected | Direction test |
 | Left / Right, while waiting on the field | Pick autonomous: the side the Alliance Goal is on, seen from the robot |
 | X, while waiting on the field | Autonomous off, which is how it starts |
+
+## Turning the Toggle
+
+1. Empty the claw. A held object would hit the wall.
+2. Press Left, then drive straight up to the wall anywhere along the Toggle until the intake wheels touch.
+3. Hold L2. The bars come down on the Toggle.
+4. Still holding L2, back away slowly, about 3 in.
+5. Let go of L2. The bars lift clear. A Toggle only counts once no robot is touching it.
+
+L2 does nothing while the arm is over the pocket. If the bars slip instead of turning the Toggle, raise `TOGGLE_VOLTS` in `config.hpp` a little at a time.
 
 ## Autonomous
 
@@ -48,6 +60,7 @@ If it always misses the same way on the real field, adjust `GOAL_AHEAD`, `GOAL_A
 - A closed claw does not come down on the pocket.
 - Heading hold keeps the robot within 5 degrees with one side 10% weaker.
 - Autonomous lands the Pin from both sides at 5, 6.9 and 8 kg, with more and less friction, and with one side 15% weaker. It touches no wall, goal or Cup on the way, and stops when it is blocked or loses the Inertial Sensor.
+- The Toggle bars push steadily for as long as they rest on something, stop at 85 degrees when nothing is under them, and rise again.
 - A controller that cannot be read counts as no input, not as full stick.
 - `main.cpp` also compiles against [a small stand-in](test/pros_stub/main.h) for the PROS headers, so the tests run without the V5 toolchain.
 

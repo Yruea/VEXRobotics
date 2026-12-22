@@ -251,6 +251,19 @@ def _(h, name):
     h.channel(name, 16, drilled=[(x, -3.75, 0.1875), (x, -3.75 + ARM, 0.1875)])
 
 
+@part(TOGGLE_BAR[1], TOGGLE_BAR[-1])
+def _(h, name):
+    """Bolted across the open side of the arm. The rubber face drags the Toggle round as the robot backs away."""
+    h.channel(name, 9)
+    c, out = h.comps[name], 1 if "right" in name else -1       # local Y towards the bar's far end
+    h.box(c, "Anti-slip mat", "rubber", -0.56, -0.5, *sorted((out * (TOGGLE_NEAR - 2), out * (TOGGLE_FAR - 2))), 0, 0.5)
+    for x in (-0.25, 0.25):
+        h.ring(c, "Nylon spacer", "white", 0.17, 0.085, -0.4375, 0, x, -2 * out)
+        h.solid(c, "Screw 8-32", "steel", -0.64, T, circles=[(x, -2 * out, 0.08)])
+        h.solid(c, "Screw head 8-32", "steel", T, T + 0.1, circles=[(x, -2 * out, 0.15)])
+        h.ring(c, "Nut", "steel", 0.17, 0.082, -0.62, -0.5, x, -2 * out)
+
+
 @part(TOWER)
 def _(h, name):
     h.channel(name, 16)
@@ -538,7 +551,7 @@ def _(h, name):
     c = h.comp(name)
     for z in ARM_LINE_X:
         wrap = [(-0.28 * math.cos(t), ARM + 0.28 * math.sin(t), z) for t in (2 * math.pi * 0.8 * k / 10 for k in range(11))]
-        h.pipe(c, "4 mm tube", "gloss", [(-0.28, 0, z), (-0.28, ARM / 2, z)] + wrap, 0.157)
+        h.pipe(c, "4 mm tube", "gloss", [(-0.28, 0, z)] + ([(-0.2, 1.0, z), (0.45, 2.7, z), (0.45, 4.6, z), (-0.2, 5.8, z)] if z > 4.9 else [(-0.28, ARM / 2, z)]) + wrap, 0.157)
 
 
 @part("Air lines on the claw")

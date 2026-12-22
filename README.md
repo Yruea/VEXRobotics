@@ -39,13 +39,14 @@ A drivetrain only one person understands is a single point of failure, so I taug
 
 | | |
 |---|---|
-| Size | 17.3 x 17.63 x 11.98 in at the start (limit 18 x 18 x 18); 23.71 in long at full reach (limit 24) |
+| Size | 17.3 x 17.63 x 12.66 in at the start (limit 18 x 18 x 18); 23.71 in long at full reach (limit 24) |
 | Mass | about 6.4 kg, from published part masses and CAD volumes |
 | Drive | 6-wheel tank, 3.25 in wheels, omni at the corners and traction in the middle; 450 rpm, 6.4 ft/s |
 | Drive motors | 4 x 11 W blue + 2 x 5.5 W: **55 W, the R11 limit** |
 | Intake | Two vertical rollers with 3 in flex wheels, 2 x 5.5 W, 400 rpm |
 | Lift | Chain bar, 11 W green through 12:60; the chain keeps the claw level |
 | Claw | Pneumatic, 25 mm stroke, 200 mL tank |
+| Toggle bars | One rubber-faced bar on each lift arm; no motor or air of their own |
 | Motor power | **77 W** of the 88 W allowed |
 | Control | V5 Brain, 12 of 21 Smart Ports used |
 
@@ -133,6 +134,24 @@ Left-side motors plug into the left end of the Brain and right-side motors into 
 
 The robot mass is estimated, and grip and gear efficiency are assumed. The order held for masses from 5 to 8 kg over 72 in.
 
+## Turning the Toggle
+
+A Toggle set to your colour makes every yellow Pin half in that quadrant's goals count for you, at 10 points each. The robot turns it with a 9-hole C-channel bolted across each lift arm, faced with anti-slip mat.
+
+![The four steps of turning the Toggle](analysis/toggle.png)
+
+It uses the lift and the drive, so it adds no motor, air or current. On your own side of the field one pass turns yellow to your colour. On the other side it takes two, because the opponent's colour comes first.
+
+[analysis/toggle.py](analysis/toggle.py) works through the motion for both kinds of field wall:
+
+| | Portable wall | Metal wall |
+|---|---:|---:|
+| Turned by the bars, rubber grip 0.4 | 75 degrees | 68 degrees |
+| Turned by the bars, rubber grip 1.0 | 119 degrees | 119 degrees |
+| Robot backs up | 1.3 to 2.1 in | 1.2 to 2.1 in |
+
+A three-sided bar tips over to its next face after 60 degrees. **This is a calculation, not a test on a field.** It leaves out the friction in the Toggle's own bearings, and where the Toggle sits on a metal wall is assumed. The lift presses with about 20 N.
+
 ## Robot code
 
 [code/](code/) has the driver control in C++ for PROS: arcade drive with heading hold, intake, claw, and a lift that moves to each goal at the press of a button. **It has only been simulated**, on VEX's motor curve and masses from the CAD. It builds for the V5 with PROS 4.2.3 but has not run on a Brain.
@@ -140,6 +159,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 - The lift compares its Rotation Sensor with the motor's own encoder. If they drift 15 degrees apart, from a loose shaft, a pulled cable or a sensor mounted backwards, it stops and warns the driver.
 - It learns how heavy the load is once it arrives, so a full claw does not hang low.
 - It will not lower a closed claw onto the pocket.
+- The Toggle bars press with a fixed, light push, so holding the button down does not build up force.
 - Autonomous puts the preloaded Pin in the near Alliance Goal in about 8 simulated seconds. If anything blocks it or a sensor drops out, it stops.
 - A direction test turns one motor at a time, for the first power-up.
 
@@ -154,6 +174,7 @@ In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [co
 | Six wheels, traction in the middle | The omnis let it turn; the traction pair resists a sideways shove. |
 | Air for the claw, not a motor | Holding a grip costs no current, and 11 W stays free. |
 | Chain bar | The claw stays level from the pocket to the goal with one motor. |
+| Toggle bars on the lift arms | The claw hangs too low to reach over the Toggle, and pushing its lower edge stalls part way. Dragging the top works with the motors already there. |
 | Pads close at the waist | The Pin's rim and the Cup's narrow middle rest on the pads, so the grip does not depend on friction alone. |
 
 ## What the checks caught
@@ -178,6 +199,8 @@ In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [co
 - [x] Robot code builds for the V5 with PROS 4.2.3
 - [ ] Run it on a Brain, measure the lift sensor offset and tune
 - [x] Autonomous routine for the preloaded Pin, tested in simulation
+- [x] Toggle bars designed, in the model and in the driver code
+- [ ] Try the Toggle bars on a real Toggle
 - [ ] Autonomous: more Pins, and the Toggle
 - [ ] Build it, then replace the calculated numbers with measured ones
 
@@ -190,7 +213,7 @@ In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [co
 | [cad/override_robot.step](cad/override_robot.step), [.f3d](cad/override_robot.f3d) | The model, ready to open |
 | [electronics/](electronics/) | Power, port, wiring and air checks, and their report |
 | [code/](code/) | Robot code and its simulated tests |
-| [analysis/](analysis/) | Gear ratio study, table and plot |
+| [analysis/](analysis/) | Gear ratio study, and the Toggle calculation |
 | [media/](media/) | Renders |
 
 [cad/README.md](cad/README.md) explains how to change the model.

@@ -82,10 +82,14 @@ public:
         target_ = goal_ = last_ = angle;
         path_ = {angle, 0};
         extra_ = 0;
+        pressing_ = false;
         offset_ = angle - motor_deg / config::LIFT_RATIO;
     }
 
     void go_to(double angle) { goal_ = std::clamp(angle, config::LIFT_MIN, config::LOADED); }
+
+    // Presses the Toggle bars down with a fixed, light push instead of driving to an angle. Only from TOGGLE_READY or below.
+    void press(bool on) { pressing_ = on; }
 
     // Volts for the motor. Zero after a fault, when the caller must brake instead.
     double update(double angle, double motor_deg, bool claw_closed, double dt) {
@@ -93,6 +97,12 @@ public:
         if (!std::isfinite(angle) || !std::isfinite(motor_deg) ||
             std::abs(angle - motor_deg / config::LIFT_RATIO - offset_) > DISAGREE) fault_ = true;
         if (fault_) return 0;
+
+        if (pressing_ && angle > config::TOGGLE_LOW && angle < config::TOGGLE_READY + 5) {
+            goal_ = path_.at = last_ = angle;       // so letting go, or reaching the bottom, holds the arm there
+            path_.speed = extra_ = 0;
+            return G * std::cos(angle * 3.14159265358979 / 180) - config::TOGGLE_VOLTS;
+        }
 
         // A closed claw coming back would hit the Cup in the pocket. One already in the pocket may close and leave.
         // The 15 degrees keep a small overshoot at HOVER from counting as "already in the pocket".
@@ -119,7 +129,7 @@ public:
 
 private:
     bool fault_ = true;         // no movement before start()
-    bool was_closed_ = false;
+    bool was_closed_ = false, pressing_ = false;
     double goal_ = 0, target_ = 0, last_ = 0, offset_ = 0, extra_ = 0;
     Ramp path_;
 };

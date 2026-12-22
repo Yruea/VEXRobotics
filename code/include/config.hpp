@@ -23,6 +23,8 @@ constexpr double LOADED = 211.4;
 constexpr double HOVER = 145;       // a closed claw waits here: past 150 a held object would hit a Cup in the pocket
 constexpr double CENTRE = 59, NEUTRAL = 27, ALLIANCE = 12;
 constexpr double LIFT_MIN = 12;     // the arms meet their stops at 8 to 9
+constexpr double TOGGLE_READY = 115, TOGGLE_LOW = 85;   // Toggle bars above the Toggle; as low as they may press
+constexpr double TOGGLE_VOLTS = 2;  // about 20 N on the Toggle; analysis/toggle.py works it out
 constexpr double LIFT_RATIO = 5;    // 12:60
 
 // Sensor reading with the arm at LOADED. Measure it once: put the arm there and read "raw" on the controller.

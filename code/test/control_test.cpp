@@ -164,6 +164,34 @@ int main() {
         run(lift, arm, config::LOADED, false);
     }
 
+    // Toggle bars: a steady push that does not grow while the Toggle holds them up, a stop at the bottom, and back up
+    {
+        Arm arm(0.35, config::TOGGLE_READY);
+        Lift lift;
+        lift.start(arm.sensor(), arm.motor);
+        lift.press(true);
+        for (int i = 0; i < 500; ++i) {
+            const double volts = lift.update(arm.sensor(), arm.motor, false, DT);
+            arm.step(volts);
+            if (arm.a < 98) arm.a = 98, arm.w = 0;          // resting on the Toggle
+            CHECK(volts < -1 && volts > -3);
+        }
+        CHECK(arm.a == 98);
+        for (int i = 0; i < 200; ++i) {                     // the Toggle has turned away from under them
+            arm.step(lift.update(arm.sensor(), arm.motor, false, DT));
+            CHECK(arm.a > config::TOGGLE_LOW - 5);
+        }
+        CHECK(std::abs(arm.a - config::TOGGLE_LOW) < 3);
+        lift.press(false);
+        run(lift, arm, config::TOGGLE_READY, false);
+
+        Arm high(0.35, config::LOADED);                     // pressing with the arm over the pocket does nothing
+        lift.start(high.sensor(), high.motor);
+        lift.press(true);
+        for (int i = 0; i < 200; ++i) high.step(lift.update(high.sensor(), high.motor, false, DT));
+        CHECK(std::abs(high.a - config::LOADED) < 1.5);
+    }
+
     // sensor backwards, loose or unplugged: stop early and stay stopped until start()
     for (int kind = 0; kind < 3; ++kind) {
         Arm arm(0.5, 150);

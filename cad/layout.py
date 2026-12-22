@@ -23,11 +23,13 @@ ARM = 6.5
 GRIP_Y, GRIP_Z = 1.4, 3.25 - 7.304      # held object's middle, seen from the wrist
 LOADED = math.degrees(math.atan2(-3.384, -5.55))    # arm angle over the pocket; 0 = straight ahead
 STOP = 8.5                              # the arms meet their stops between 8 and 9 degrees
+TOGGLE_R, TOGGLE_NEAR, TOGGLE_FAR = 3.19, 0.25, 4.25     # Toggle bars: rubber face along the arm, near and far end ahead of it
 BRAIN = (0, -4, RAIL_Z + T)             # screen up, ports 1-10 at the front
 
 RAIL, CROSS, REAR, BRIDGE, MID = ("C-channel 1x2x1x33 (drive rail)", "C-channel 1x2x1x34 (cross rail)",
     "C-channel 1x2x1x24 (rear belly)", "C-channel 1x2x1x6 (front pod bridge)", "Angle 1x1x24 (mid belly)")
 TOWER, ARM_R, ARM_L = "C-channel 1x2x1x16 (lift tower)", "C-channel 1x2x1x16 (lift arm, right)", "C-channel 1x2x1x16 (lift arm, left)"
+TOGGLE_BAR = {1: "C-channel 1x2x1x9 (toggle bar, right)", -1: "C-channel 1x2x1x9 (toggle bar, left)"}
 BEAM = {1: "C-channel 1x2x1x13 (intake beam, right)", -1: "C-channel 1x2x1x13 (intake beam, left)"}
 BLUE, GREEN, HALF = "V5 Smart Motor 11W (blue)", "V5 Smart Motor 11W (green, lift)", "V5 Smart Motor 5.5W"
 SPROCKET, BRACE, GUSSET = "HS sprocket (chain bar)", "Flat bar 17 hole (tower brace)", "Gusset (tower brace)"
@@ -50,6 +52,8 @@ def moving(deg):
         ("HS gear 60T (lift)", on(0), (0, math.cos(turn), math.sin(turn)), (0, -math.sin(turn), math.cos(turn)), X),
         ("Chain (chain bar)", on(0), n, d, neg(X)),
         ("Air lines on the arm", on(0), n, d, neg(X)),
+        (TOGGLE_BAR[1], side(on(3.75, -2.0), 5.45), d, neg(n), neg(X)),
+        (TOGGLE_BAR[-1], side(on(3.75, -2.0), -5.45), d, n, X),
         ("Arm tie rod", on(ARM + 1.0, 0.5), d, n, X),
         ("Wrist shaft", w, Y, Z, X),
         (SPROCKET, w, neg(Y), Z, neg(X)),
