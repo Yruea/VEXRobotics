@@ -25,7 +25,7 @@ LOADED = math.degrees(math.atan2(-3.384, -5.55))    # arm angle over the pocket;
 STOP = 8.5                              # the arms meet their stops between 8 and 9 degrees
 BRAIN = (0, -4, RAIL_Z + T)             # screen up, ports 1-10 at the front
 
-RAIL, CROSS, REAR, BRIDGE, MID = ("C-channel 1x2x1x35 (drive rail)", "C-channel 1x2x1x34 (cross rail)",
+RAIL, CROSS, REAR, BRIDGE, MID = ("C-channel 1x2x1x33 (drive rail)", "C-channel 1x2x1x34 (cross rail)",
     "C-channel 1x2x1x24 (rear belly)", "C-channel 1x2x1x6 (front pod bridge)", "Angle 1x1x24 (mid belly)")
 TOWER, ARM_R, ARM_L = "C-channel 1x2x1x16 (lift tower)", "C-channel 1x2x1x16 (lift arm, right)", "C-channel 1x2x1x16 (lift arm, left)"
 BEAM = {1: "C-channel 1x2x1x13 (intake beam, right)", -1: "C-channel 1x2x1x13 (intake beam, left)"}

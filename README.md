@@ -39,7 +39,7 @@ A drivetrain only one person understands is a single point of failure, so I taug
 
 | | |
 |---|---|
-| Size | 17.3 x 17.75 x 11.98 in at the start (limit 18 x 18 x 18) |
+| Size | 17.3 x 17.63 x 11.98 in at the start (limit 18 x 18 x 18); 23.71 in long at full reach (limit 24) |
 | Mass | about 6.4 kg, from published part masses and CAD volumes |
 | Drive | 6-wheel tank, 3.25 in wheels, omni at the corners and traction in the middle; 450 rpm, 6.4 ft/s |
 | Drive motors | 4 x 11 W blue + 2 x 5.5 W: **55 W, the R11 limit** |
@@ -149,13 +149,14 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 - **The claw cylinder did not fit.** The first sketch left 3.44 in for a cylinder that needs about 4.41 in. The jaw tails moved outward to take it.
 - **The battery was over-asked** by 2.5 A before the current limits.
 - **The boost gear hit the pocket's support bracket.** The bracket moved back 1.5 in.
+- **Full reach was 0.02 in under the limit.** The drive rails lost one hole at each end, and the claw hardware in front of the object got thinner. The arm kept its length, because the centre goal has only 0.23 in to spare.
 
 ## Status
 
 - [x] Drive, intake, lift and claw modelled
 - [x] Electronics placed and wired in the model, power and ports checked
-- [x] Lift swept through its travel: nothing hits, and it stops between 8 and 9 degrees
-- [ ] **Extended length is 23.98 in of the 24 in allowed (SG2).** Too close for a real build; it needs more margin
+- [x] Lift swept through its travel in 10 degree steps holding a Cup: nothing hits, and it stops between 8 and 9 degrees
+- [x] Full reach brought from 23.98 to 23.71 in (SG2 allows 24), with the object held just as far out
 - [ ] The Cup and Pin the lift can place: it reaches the alliance and neutral goals, but the centre goal leaves only 0.23 in, and a Cup on a neutral-goal Pin does not fit
 - [ ] Measure the radio, Inertial Sensor and Rotation Sensor. VEX publishes no sizes, so theirs are estimates
 - [ ] License plates and their mounts

@@ -226,7 +226,7 @@ def part(*names):
 @part(RAIL)
 def _(h, name):
     # 36T gears sit 1.75 in from the 48T, half way between holes: shaft and motor screws
-    h.channel(name, 35, drilled=[(-0.25, sg * g + o, r) for sg in (1, -1) for g in (1.75, 5.25) for o, r in ((0, 0.095), (0.5, 0.085), (-0.5, 0.085))])
+    h.channel(name, 33, drilled=[(-0.25, sg * g + o, r) for sg in (1, -1) for g in (1.75, 5.25) for o, r in ((0, 0.095), (0.5, 0.085), (-0.5, 0.085))])
 
 
 @part(CROSS, REAR, BRIDGE)
@@ -544,8 +544,8 @@ def _(h, name):
 @part("Air lines on the claw")
 def _(h, name):
     c = h.comp(name)
-    h.pipe(c, "4 mm tube A", "gloss", [(-4.38, 0, -0.28), (-3.6, 0.2, -0.42), (-2.75, 0.9, -0.35), (-2.68, 1.3, 0.1), (-2.75, 1.42, 0.75), (-2.45, 1.435, 1.2), (-1.8, 1.435, 1.25), (-1.45, 1.435, 0.95)], 0.157)
-    h.pipe(c, "4 mm tube B", "gloss", [(-4.95, 0, -0.3), (-4.6, 0.1, -0.62), (-3.5, 0.4, -0.85), (-2.95, 1.0, -0.7), (-2.95, 1.45, 0.0), (-3.02, 1.6, 0.8), (-2.6, 1.6, 1.5), (-1.5, 1.5, 1.55), (0.4, 1.45, 1.4), (0.85, 1.435, 0.95)], 0.157)
+    h.pipe(c, "4 mm tube A", "gloss", [(-4.38, 0, -0.28), (-3.6, 0.2, -0.42), (-2.75, 0.9, -0.35), (-2.68, 1.2, 0.1), (-2.75, 1.31, 0.75), (-2.45, 1.325, 1.2), (-1.8, 1.325, 1.25), (-1.45, 1.325, 0.95)], 0.157)
+    h.pipe(c, "4 mm tube B", "gloss", [(-4.95, 0, 0.3), (-4.6, 0.05, 0.62), (-4.1, 0.45, 0.45), (-3.5, 0.6, -0.1), (-2.95, 1.0, -0.35), (-2.95, 1.35, 0.1), (-3.02, 1.49, 0.8), (-2.6, 1.49, 1.5), (-1.5, 1.39, 1.55), (0.4, 1.34, 1.4), (0.85, 1.325, 0.95)], 0.157)
 
 
 @part(*("Air: " + k for k in AIR))
@@ -655,7 +655,7 @@ def _(h, name):
 # ---- claw, drawn open. The cylinder pushes the jaw tails apart to close the pads.
 @part("Claw side plate", "Claw side plate, left")
 def _(h, name):
-    h.solid(h.comp(name), "Plate", "alu", 0, 0.125, [(-0.3, 0.3), (0.55, 0.3), (0.55, -0.2), (1.72, -0.2), (1.72, -0.66), (-0.3, -0.66)], [(0, 0, 0.18)])
+    h.solid(h.comp(name), "Plate", "alu", 0, 0.125, [(-0.3, 0.3), (0.55, 0.3), (0.55, -0.2), (1.58, -0.2), (1.58, -0.66), (-0.3, -0.66)], [(0, 0, 0.18)])
 
 
 @part("Claw jaws")
@@ -663,20 +663,20 @@ def _(h, name):
     """Pads close just under the Pin's middle rim, which is also the Cup's waist, so both hang on their shape."""
     c = h.comp(name)
     top = 2.9 - 7.304
-    y0, y1 = -1.64, -1.23
+    y0, y1 = -1.5, -1.15                # kept thin in front of the object's centre: this is the robot's reach (SG2)
     for k in (1, -1):
         pts = [(1.72, top - 0.6), (1.97, top - 0.6), (1.97, -0.1), (2.45, 0.3), (2.45, 0.85), (2.22, 0.85), (2.22, 0.38), (1.72, 0.0)]
         h.solid(c, "Jaw", "alu", y0, y1, [(k * x, z) for x, z in pts])
         h.box(c, "Pad", "rubber", *sorted((k * 1.63, k * 1.72)), top - 0.6, top, y0, y1)
         h.solid(c, "Hinge screw", "steel", y0 - 0.16, y0 - 0.08, circles=[(k * 1.845, -0.43, 0.15)])
-    for z in (-1.72, -1.21):
+    for z in (-1.58, -1.13):
         h.box(c, "Hinge plate", "alu", -2.1875, 2.1875, -0.66, -0.2, z, z + 0.06)
 
 
 @part("Claw cylinder")
 def _(h, name):
     """25 mm stroke, 10 mm bore. 4.41 in closed: VEX lists 137 and 162 mm for the 50 and 75 mm sizes, so 112 mm by extrapolation."""
-    c, y, z = h.comp(name), 1.435, 0.62
+    c, y, z = h.comp(name), 1.325, 0.62
     for part_, colour, a, b, r in (("Rear cap", "alu", -2.2, -1.25, 0.24), ("Barrel", "redalu", -1.25, 0.65, 0.23), ("Front cap", "alu", 0.65, 1.15, 0.24), ("Rod 8-32", "steel", 1.15, 2.2, 0.08)):
         h.solid(c, part_, colour, a, b, circles=[(y, z, r)])
     h.solid(c, "Rod nut", "steel", 1.95, 2.1, [(y + 1.2 * p, z + 1.2 * q) for p, q in HEX], [(y, z, 0.082)])

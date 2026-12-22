@@ -96,7 +96,7 @@ def main():
     wh = (limited + RESERVE_A) * BATTERY_V * MATCH_S / 3600
     need(wh <= BATTERY_WH, "Energy for a match, worst case", f"{wh:.1f} Wh of {BATTERY_WH:g} Wh with every motor at its limit for all {MATCH_S} s", "V5 Battery")
     placed = [p[0] for p in L.fixed() + L.moving(L.LOADED)]
-    for device in {c["device"] for c in cables.values()}:
+    for device in sorted({c["device"] for c in cables.values()}):
         n = sum(c["device"] == device for c in cables.values())
         need(placed.count(device) == n, f"{device} in the model", f"{n} wired, {placed.count(device)} placed", "cad/layout.py")
     n, tube, bore = air_cycles()

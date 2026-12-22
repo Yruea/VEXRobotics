@@ -13,14 +13,14 @@ Written by `python electronics/check.py`. Do not edit by hand.
 | Battery current, every motor at its limit | 19 A + 1 A reserve of 20 A (without limits: 22.5 A) | V5 Battery |
 | Motor current limits | none above 2.5 A | V5 Smart Motor |
 | Energy for a match, worst case | 8.5 Wh of 12.8 Wh with every motor at its limit for all 120 s | V5 Battery |
-| V5 Inertial Sensor in the model | 1 wired, 1 placed | cad/layout.py |
-| V5 Rotation Sensor in the model | 1 wired, 1 placed | cad/layout.py |
 | Double-acting solenoid in the model | 1 wired, 1 placed | cad/layout.py |
-| V5 Radio in the model | 1 wired, 1 placed | cad/layout.py |
-| V5 Smart Motor 5.5W in the model | 4 wired, 4 placed | cad/layout.py |
 | V5 Battery in the model | 1 wired, 1 placed | cad/layout.py |
+| V5 Inertial Sensor in the model | 1 wired, 1 placed | cad/layout.py |
+| V5 Radio in the model | 1 wired, 1 placed | cad/layout.py |
+| V5 Rotation Sensor in the model | 1 wired, 1 placed | cad/layout.py |
 | V5 Smart Motor 11W (blue) in the model | 4 wired, 4 placed | cad/layout.py |
 | V5 Smart Motor 11W (green, lift) in the model | 1 wired, 1 placed | cad/layout.py |
+| V5 Smart Motor 5.5W in the model | 4 wired, 4 placed | cad/layout.py |
 | Claw cycles on one tank | 16 from 100 to 40 psi | calculated |
 
 ## Port map
