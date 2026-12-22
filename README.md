@@ -35,7 +35,7 @@ A drivetrain only one person understands is a single point of failure, so I taug
 
 ## 2026-27: the Override robot
 
-![turntable](media/turntable.gif)
+![Override robot turning while its lift swings a Cup over to the front](media/turntable.gif)
 
 | | |
 |---|---|
