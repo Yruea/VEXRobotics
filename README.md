@@ -73,7 +73,7 @@ flowchart LR
 
 ### Power budget
 
-Nine motors at their 2.5 A limit would ask for 22.5 A. The battery gives 20 A. Without a plan, a pushing match with the lift moving would hit that ceiling and the drive would sag. So the code has to set a current limit on each motor, and the drive gets first call:
+Nine motors at their 2.5 A limit would ask for 22.5 A. The battery gives 20 A. Without a plan, a pushing match with the lift moving would hit that ceiling and the drive would sag. So [the robot code](code/) sets a current limit on each motor, and the drive gets first call:
 
 | Group | Motors | Limit each | Total |
 |---|---|---:|---:|
@@ -111,6 +111,7 @@ Left-side motors plug into the left end of the Brain and right-side motors into 
 | Battery current with the limits above | 20 A of 20 A |
 | Energy, worst case for a full match | 8.5 Wh of 12.8 Wh |
 | Every wired device is in the model | yes |
+| Ports in the robot code match the wiring | yes |
 | Claw cycles on one tank, 100 to 40 psi | 16 |
 
 ## Why 36:48
@@ -132,6 +133,17 @@ Left-side motors plug into the left end of the Brain and right-side motors into 
 
 The robot mass is estimated, and grip and gear efficiency are assumed. The order held for masses from 5 to 8 kg over 72 in.
 
+## Robot code
+
+[code/](code/) has the driver control in C++ for PROS: arcade drive with heading hold, intake, claw, and a lift that moves to each goal at the press of a button. **It has only been simulated**, on VEX's motor curve and masses from the CAD. It has not been built with PROS or run on a Brain.
+
+- The lift compares its Rotation Sensor with the motor's own encoder. If they drift 15 degrees apart, from a loose shaft, a pulled cable or a sensor mounted backwards, it stops and warns the driver.
+- It learns how heavy the load is once it arrives, so a full claw does not hang low.
+- It will not lower a closed claw onto the pocket.
+- A direction test turns one motor at a time, for the first power-up.
+
+In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [code/README.md](code/README.md) has the controls and the first-run steps.
+
 ## Design decisions
 
 | Decision | Why |
@@ -150,6 +162,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 - **The battery was over-asked** by 2.5 A before the current limits.
 - **The boost gear hit the pocket's support bracket.** The bracket moved back 1.5 in.
 - **Full reach was 0.02 in under the limit.** The drive rails lost one hole at each end, and the claw hardware in front of the object got thinner. The arm kept its length, because the centre goal has only 0.23 in to spare.
+- **The lift code could drop a closed claw on the pocket.** A small overshoot made it think the claw was already there. A simulated test found it before a robot did.
 
 ## Status
 
@@ -160,7 +173,9 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 - [ ] The Cup and Pin the lift can place: it reaches the alliance and neutral goals, but the centre goal leaves only 0.23 in, and a Cup on a neutral-goal Pin does not fit
 - [ ] Measure the radio, Inertial Sensor and Rotation Sensor. VEX publishes no sizes, so theirs are estimates
 - [ ] License plates and their mounts
-- [ ] Robot code: current limits, lift angle hold, heading hold
+- [x] Robot code written: current limits, lift control, heading hold; tested in simulation
+- [ ] Build it with PROS, run it on a Brain, measure the lift sensor offset and tune
+- [ ] Autonomous routine
 - [ ] Build it, then replace the calculated numbers with measured ones
 
 ## Repo map
@@ -171,6 +186,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 | [cad/fusion_robot.py](cad/fusion_robot.py) | Draws the robot in Autodesk Fusion |
 | [cad/override_robot.step](cad/override_robot.step), [.f3d](cad/override_robot.f3d) | The model, ready to open |
 | [electronics/](electronics/) | Power, port, wiring and air checks, and their report |
+| [code/](code/) | Robot code and its simulated tests |
 | [analysis/](analysis/) | Gear ratio study, table and plot |
 | [media/](media/) | Renders |
 
@@ -178,7 +194,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 
 ## Tools and sources
 
-Autodesk Fusion (CAD) · C++ (2025-26 robot code) · Python (Fusion API, checks, analysis)
+Autodesk Fusion (CAD) · C++ (robot code) · Python (Fusion API, checks, analysis)
 
 Motor, battery, Brain and pneumatics data: [VEX Library](https://kb.vex.com). Game piece sizes and rules: [Override game manual](https://manuals.vex.com/v5/override/v2.2/appendix-a/). The motor curve below the published limits is a fit to that data, not a VEX figure.
 

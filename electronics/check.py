@@ -7,6 +7,7 @@ Every rating below has its source beside it. Anything marked "assumed" is not fr
 """
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,8 +25,11 @@ TOTAL_W, DRIVE_W = 88.0, 55.0
 MATCH_S = 120                                       # 15 s autonomous + 1:45 driver control
 SLACK_IN = 2.0                                      # assumed: spare length to add to every cable
 
-# Current limit to set in the robot code, per motor. Nine motors at 2.5 A would ask for 22.5 A from a 20 A battery.
-LIMIT_A = {"drive": 2.5, "intake": 1.0, "lift": 2.0}
+# The robot code's own numbers. Its current limits matter: nine motors at 2.5 A would ask for 22.5 A from a 20 A battery.
+with open(os.path.join(HERE, "..", "code", "include", "config.hpp"), encoding="utf-8") as f:
+    CODE = {k: float(v) for k, v in re.findall(r"\b([A-Z][A-Z_]+) = (-?[\d.]+)", f.read())}
+LIMIT_A = {"drive": CODE["DRIVE_MA"] / 1000, "intake": CODE["INTAKE_MA"] / 1000, "lift": CODE["LIFT_MA"] / 1000}
+GOAL_TOP = {"ALLIANCE": 3.25, "NEUTRAL": 5.77, "CENTRE": 8.77}     # in; Override manual v2.2, Appendix A
 RESERVE_A = 1.0                                     # assumed: Brain, radio, sensors and solenoid; VEX publishes no figure
 
 # V5 Pneumatics Kit page: 10 mm bore, 100 psi, 54 N; Library: 4 x 2.5 mm tube. Rule R25: 100 psi, two tanks.
@@ -95,6 +99,15 @@ def main():
     need(all(LIMIT_A[group(k)] <= MOTOR_A for k in motors), "Motor current limits", f"none above {MOTOR_A:g} A", "V5 Smart Motor")
     wh = (limited + RESERVE_A) * BATTERY_V * MATCH_S / 3600
     need(wh <= BATTERY_WH, "Energy for a match, worst case", f"{wh:.1f} Wh of {BATTERY_WH:g} Wh with every motor at its limit for all {MATCH_S} s", "V5 Battery")
+    names = {k: k.upper().replace(" ", "_") for k, c in cables.items() if isinstance(c["port"], int) and k != "radio"}
+    wrong = [k for k, n in names.items() if abs(CODE[n]) != cables[k]["port"]]
+    need(not wrong, "Ports in the robot code", f"{len(names)} match the wiring" if not wrong else f"differ: {wrong}", "code/include/config.hpp")
+    for goal, top in GOAL_TOP.items():
+        bottom = L.PIVOT[1] + L.ARM * math.sin(math.radians(CODE[goal])) + L.GRIP_Z - 3.25
+        need(bottom > top, f"Lift height, {goal.lower()} goal", f"object {bottom - top:.2f} in above the goal", "code/include/config.hpp")
+    hover = L.PIVOT[1] + L.ARM * math.sin(math.radians(CODE["HOVER"])) + L.GRIP_Z - 3.25
+    need(hover > 6.5, "Held object over the pocket", f"{hover:.2f} in up; a Cup in the pocket is 6.48 in tall", "code/include/config.hpp")
+    need(abs(CODE["LOADED"] - L.LOADED - 360) < 0.1 and CODE["LIFT_MIN"] > L.STOP + 2, "Lift travel in the code", f"{CODE['LIFT_MIN']:g} to {CODE['LOADED']:g} degrees, inside the stops", "cad/layout.py")
     placed = [p[0] for p in L.fixed() + L.moving(L.LOADED)]
     for device in sorted({c["device"] for c in cables.values()}):
         n = sum(c["device"] == device for c in cables.values())

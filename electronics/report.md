@@ -13,6 +13,12 @@ Written by `python electronics/check.py`. Do not edit by hand.
 | Battery current, every motor at its limit | 19 A + 1 A reserve of 20 A (without limits: 22.5 A) | V5 Battery |
 | Motor current limits | none above 2.5 A | V5 Smart Motor |
 | Energy for a match, worst case | 8.5 Wh of 12.8 Wh with every motor at its limit for all 120 s | V5 Battery |
+| Ports in the robot code | 11 match the wiring | code/include/config.hpp |
+| Lift height, alliance goal | object 1.48 in above the goal | code/include/config.hpp |
+| Lift height, neutral goal | object 0.56 in above the goal | code/include/config.hpp |
+| Lift height, centre goal | object 0.19 in above the goal | code/include/config.hpp |
+| Held object over the pocket | 7.11 in up; a Cup in the pocket is 6.48 in tall | code/include/config.hpp |
+| Lift travel in the code | 12 to 211.4 degrees, inside the stops | cad/layout.py |
 | Double-acting solenoid in the model | 1 wired, 1 placed | cad/layout.py |
 | V5 Battery in the model | 1 wired, 1 placed | cad/layout.py |
 | V5 Inertial Sensor in the model | 1 wired, 1 placed | cad/layout.py |
