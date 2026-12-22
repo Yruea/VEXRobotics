@@ -6,9 +6,10 @@
 
 namespace control {
 
-// Joystick -127..127 to -1..1, with a dead zone and a softer middle.
+// Joystick -127..127 to -1..1, with a dead zone and a softer middle. A failed read is a huge number: treat it as no input.
 inline double stick(int raw) {
-    const double x = std::clamp(raw / 127.0, -1.0, 1.0);
+    if (raw < -127 || raw > 127) return 0;
+    const double x = raw / 127.0;
     if (std::abs(x) < 0.05) return 0;
     return 0.4 * x + 0.6 * x * x * x;
 }

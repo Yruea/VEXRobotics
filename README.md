@@ -135,7 +135,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 
 ## Robot code
 
-[code/](code/) has the driver control in C++ for PROS: arcade drive with heading hold, intake, claw, and a lift that moves to each goal at the press of a button. **It has only been simulated**, on VEX's motor curve and masses from the CAD. It has not been built with PROS or run on a Brain.
+[code/](code/) has the driver control in C++ for PROS: arcade drive with heading hold, intake, claw, and a lift that moves to each goal at the press of a button. **It has only been simulated**, on VEX's motor curve and masses from the CAD. It builds for the V5 with PROS 4.2.3 but has not run on a Brain.
 
 - The lift compares its Rotation Sensor with the motor's own encoder. If they drift 15 degrees apart, from a loose shaft, a pulled cable or a sensor mounted backwards, it stops and warns the driver.
 - It learns how heavy the load is once it arrives, so a full claw does not hang low.
@@ -174,7 +174,8 @@ In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [co
 - [ ] Measure the radio, Inertial Sensor and Rotation Sensor. VEX publishes no sizes, so theirs are estimates
 - [ ] License plates and their mounts
 - [x] Robot code written: current limits, lift control, heading hold; tested in simulation
-- [ ] Build it with PROS, run it on a Brain, measure the lift sensor offset and tune
+- [x] Robot code builds for the V5 with PROS 4.2.3
+- [ ] Run it on a Brain, measure the lift sensor offset and tune
 - [ ] Autonomous routine
 - [ ] Build it, then replace the calculated numbers with measured ones
 

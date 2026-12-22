@@ -1,6 +1,6 @@
 # Robot code
 
-Driver control for the Override robot, in C++ for [PROS 4](https://pros.cs.purdue.edu/v5/pros-4/). **It has never run on a V5 Brain or been built with the PROS toolchain.** What has been tested is listed below.
+Driver control for the Override robot, in C++ for [PROS 4](https://pros.cs.purdue.edu/v5/pros-4/). It builds for the V5 with PROS kernel 4.2.3 and toolchain 14.3.1, with no warnings from this code. **It has never run on a V5 Brain.** What has been tested is listed below.
 
 ## Controls
 
@@ -30,7 +30,8 @@ Driver control for the Override robot, in C++ for [PROS 4](https://pros.cs.purdu
 - A lift sensor that is backwards, loose or unplugged stops the lift, and it stays stopped until Up is pressed.
 - A closed claw does not come down on the pocket.
 - Heading hold keeps the robot within 5 degrees with one side 10% weaker.
-- `main.cpp` compiles against [a small stand-in](test/pros_stub/main.h) for the PROS headers.
+- A controller that cannot be read counts as no input, not as full stick.
+- `main.cpp` also compiles against [a small stand-in](test/pros_stub/main.h) for the PROS headers, so the tests run without the V5 toolchain.
 
 The simulation uses VEX's published motor curve and masses from the CAD. The gains are starting points.
 

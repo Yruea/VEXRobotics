@@ -28,6 +28,10 @@ pros::Controller master(pros::E_CONTROLLER_MASTER);
 
 bool claw_closed = false;
 
+// Compared with 1 because a failed read returns a huge number, which is not a press.
+bool held(pros::controller_digital_e_t b) { return master.get_digital(b) == 1; }
+bool pressed(pros::controller_digital_e_t b) { return master.get_digital_new_press(b) == 1; }
+
 int millivolts(double share) { return static_cast<int>(std::lround(share * 12000)); }
 
 // The 5.5 W motors are geared so that the same share of full voltage gives the same wheel speed as the blue ones.
@@ -100,7 +104,7 @@ void autonomous() {
 }
 
 void opcontrol() {
-    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN) && !pros::competition::is_connected()) direction_test();
+    if (held(pros::E_CONTROLLER_DIGITAL_DOWN) && !pros::competition::is_connected()) direction_test();
 
     control::HeadingHold heading;
     control::Lift lift;
@@ -115,20 +119,20 @@ void opcontrol() {
         const double spun = imu.is_calibrating() ? NAN : imu.get_rotation();
         drive(control::arcade(throttle, heading.update(throttle, turn, spun, DT)));
 
-        const int in = master.get_digital(pros::E_CONTROLLER_DIGITAL_R1) - master.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
+        const int in = held(pros::E_CONTROLLER_DIGITAL_R1) - held(pros::E_CONTROLLER_DIGITAL_R2);
         intake.move_voltage(in * 12000);
 
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+        if (pressed(pros::E_CONTROLLER_DIGITAL_L1)) {
             claw_closed = !claw_closed;
             claw.set_value(claw_closed);
         }
 
         const double raw = lift_raw(), angle = control::arm_angle(raw), motor = lift_motor.get_position();
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) lift.go_to(config::LOADED);
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) lift.go_to(config::ALLIANCE);
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) lift.go_to(config::NEUTRAL);
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) lift.go_to(config::CENTRE);
-        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) lift.start(angle, motor);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_A)) lift.go_to(config::LOADED);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_B)) lift.go_to(config::ALLIANCE);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_Y)) lift.go_to(config::NEUTRAL);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_X)) lift.go_to(config::CENTRE);
+        if (pressed(pros::E_CONTROLLER_DIGITAL_UP)) lift.start(angle, motor);
         const double volts = lift.update(angle, motor, claw_closed, DT);
         if (lift.fault()) lift_motor.brake();
         else lift_motor.move_voltage(millivolts(volts / 12));

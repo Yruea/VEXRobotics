@@ -48,6 +48,7 @@ double run(Lift& lift, Arm& arm, double goal, bool closed) {
 int main() {
     // sticks and mixing
     CHECK(stick(0) == 0 && stick(5) == 0 && stick(127) == 1 && stick(-127) == -1);
+    CHECK(stick(2147483647) == 0);      // what PROS returns when it cannot read the controller
     CHECK(arcade(1, 0).left == 1 && arcade(1, 0).right == 1);
     CHECK(arcade(0, 1).left == 1 && arcade(0, 1).right == -1);
     CHECK(arcade(1, 1).left == 1 && arcade(1, 1).right == 0);
