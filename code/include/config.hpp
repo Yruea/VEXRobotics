@@ -29,4 +29,10 @@ constexpr double LIFT_RATIO = 5;    // 12:60
 constexpr double LIFT_RAW_AT_LOADED = 0;    // TODO: measure on the robot
 constexpr bool LIFT_SENSOR_REVERSED = false; // TODO: raw must grow when the arm angle grows
 
+// Autonomous, in inches. The robot starts with its back wheels on the wall, centred on the field's middle seam.
+constexpr double WHEEL_TURN = 3.25 * 3.14159265358979 * 36 / 48;    // travel per turn of a blue motor
+constexpr double GOAL_AHEAD = 14.49, GOAL_ASIDE = 23.54;    // Alliance Goal from the robot's centre (manual v2.2, Appendix A)
+constexpr double REACH = 14.76;     // robot centre to the middle of the held Pin with the arm at ALLIANCE
+constexpr double PULL_OUT = 6;      // room to turn without touching the wall
+
 }  // namespace config

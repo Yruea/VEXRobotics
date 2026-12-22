@@ -140,6 +140,7 @@ The robot mass is estimated, and grip and gear efficiency are assumed. The order
 - The lift compares its Rotation Sensor with the motor's own encoder. If they drift 15 degrees apart, from a loose shaft, a pulled cable or a sensor mounted backwards, it stops and warns the driver.
 - It learns how heavy the load is once it arrives, so a full claw does not hang low.
 - It will not lower a closed claw onto the pocket.
+- Autonomous puts the preloaded Pin in the near Alliance Goal in about 8 simulated seconds. If anything blocks it or a sensor drops out, it stops.
 - A direction test turns one motor at a time, for the first power-up.
 
 In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [code/README.md](code/README.md) has the controls and the first-run steps.
@@ -176,7 +177,8 @@ In the simulation it goes from the pocket to any goal in 1.4 to 1.7 seconds. [co
 - [x] Robot code written: current limits, lift control, heading hold; tested in simulation
 - [x] Robot code builds for the V5 with PROS 4.2.3
 - [ ] Run it on a Brain, measure the lift sensor offset and tune
-- [ ] Autonomous routine
+- [x] Autonomous routine for the preloaded Pin, tested in simulation
+- [ ] Autonomous: more Pins, and the Toggle
 - [ ] Build it, then replace the calculated numbers with measured ones
 
 ## Repo map

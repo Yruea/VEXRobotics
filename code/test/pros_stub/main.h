@@ -29,6 +29,7 @@ struct Motor {
 struct MotorGroup {
     MotorGroup(const std::initializer_list<std::int8_t>, const MotorGears = MotorGears::invalid, const MotorUnits = MotorUnits::invalid);
     std::int32_t move_voltage(const std::int32_t) const;
+    std::vector<double> get_position_all() const;
     std::vector<double> get_temperature_all() const;
     std::int32_t set_current_limit_all(const std::int32_t) const;
 };

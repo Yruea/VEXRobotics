@@ -108,6 +108,11 @@ def main():
     hover = L.PIVOT[1] + L.ARM * math.sin(math.radians(CODE["HOVER"])) + L.GRIP_Z - 3.25
     need(hover > 6.5, "Held object over the pocket", f"{hover:.2f} in up; a Cup in the pocket is 6.48 in tall", "code/include/config.hpp")
     need(abs(CODE["LOADED"] - L.LOADED - 360) < 0.1 and CODE["LIFT_MIN"] > L.STOP + 2, "Lift travel in the code", f"{CODE['LIFT_MIN']:g} to {CODE['LOADED']:g} degrees, inside the stops", "cad/layout.py")
+    reach = L.PIVOT[0] + L.ARM * math.cos(math.radians(CODE["ALLIANCE"])) + L.GRIP_Y
+    need(abs(CODE["REACH"] - reach) < 0.02, "Reach used by autonomous", f"{CODE['REACH']} in from the robot's centre", "cad/layout.py")
+    ahead, aside = 23.11 + L.WHEELS[0] - L.WHEEL_R, 70.20 - 46.66       # goal and field middle, from the wall and corner
+    need(abs(CODE["GOAL_AHEAD"] - ahead) < 0.02 and abs(CODE["GOAL_ASIDE"] - aside) < 0.02, "Alliance Goal position in the code",
+         f"{CODE['GOAL_AHEAD']} in ahead, {CODE['GOAL_ASIDE']} in to the side", "Override manual v2.2, Appendix A")
     placed = [p[0] for p in L.fixed() + L.moving(L.LOADED)]
     for device in sorted({c["device"] for c in cables.values()}):
         n = sum(c["device"] == device for c in cables.values())

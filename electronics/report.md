@@ -19,6 +19,8 @@ Written by `python electronics/check.py`. Do not edit by hand.
 | Lift height, centre goal | object 0.19 in above the goal | code/include/config.hpp |
 | Held object over the pocket | 7.11 in up; a Cup in the pocket is 6.48 in tall | code/include/config.hpp |
 | Lift travel in the code | 12 to 211.4 degrees, inside the stops | cad/layout.py |
+| Reach used by autonomous | 14.76 in from the robot's centre | cad/layout.py |
+| Alliance Goal position in the code | 14.49 in ahead, 23.54 in to the side | Override manual v2.2, Appendix A |
 | Double-acting solenoid in the model | 1 wired, 1 placed | cad/layout.py |
 | V5 Battery in the model | 1 wired, 1 placed | cad/layout.py |
 | V5 Inertial Sensor in the model | 1 wired, 1 placed | cad/layout.py |
